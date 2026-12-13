@@ -148,3 +148,20 @@ Here are items to watch and listen to:
 ## Assignment
 
 [Create a timeline](assignment.md)
+
+
+---
+
+## Applied Lab Extension: Security-Scenario Rubric Evaluation (`R37-T009`)
+
+See [applied-labs/r37-t009/README.md](applied-labs/r37-t009/README.md) for a bounded **security-scenario rubric evaluation experiment** (Python 3 standard library only; local fictional fixtures, no external APIs) encoding three lesson-linked scenarios with `asset`, `threat`, `control`, and `residual-risk` fields, checking structural completeness and threat-control alignment (human review judges explanation quality), and comparing three controlled rubric configurations (`presence_only`, `keyword_map`, `strict_exact_phrase`).
+
+- **Prerequisites:** Python 3 standard library only (no model downloads, GPU, or external services).
+- **Invocation:**
+  - `python3 1-Introduction/2-history-of-ML/applied-labs/r37-t009/example.py`
+  - `python3 -m unittest discover -s 1-Introduction/2-history-of-ML/applied-labs/r37-t009 -p "test_*.py" -v`
+- **Expected output:**
+  - Complete scenario `1956-symbolic-expert-kb` -> `status='pass'`, `flagged_for_review=False`
+  - Missing `asset` scenario -> `status='fail'`, `missing_fields=('asset',)`
+  - Unrelated control scenario -> `status='review'`, `flagged_for_review=True`
+  - Controlled comparison across 6 fixture cases: `presence_only` (`accuracy=0.6667`, `false_passes=2`), `keyword_map` (`accuracy=1.0`, `false_passes=0`, `false_reviews=0`), `strict_exact_phrase` (`accuracy=0.8333`, `false_reviews=1`).
